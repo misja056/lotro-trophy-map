@@ -77,9 +77,9 @@ footer button{min-height:44px;padding:0 16px;border-radius:6px;background:none;b
 @media(min-width:900px){main{padding-right:0}#list{padding-right:24px}}
 </style>
 <footer>
-  <div><h3>The kill gives the shard</h3><p>Each mob drops the Ithilharn Shard itself. Take each trophy to Elgur in Amdân for its quest, which also counts for the deed.</p></div>
-  <div><h3>Port back before Muzbuk</h3><p>The lake and the waterfall cut his hills off from the Redhorn side. Port back to Amdân after Krúmpug and take the horse to Ashmargathâl: 96 silver, or 147 for swift travel.</p></div>
-  <div><h3>About this map</h3><p>The route is one a player uses. Gold spots match the RusLOTRO player map or a confirmed kill, so try those first. The other dots come from the wiki. Checked against twelve known positions, the dots are at most 0.1 off. The mobs roam, so search the shaded strip too.</p><p style="margin-top:8px">Unofficial fan map, not connected to Standing Stone Games. The map artwork is theirs.</p><button id="clear">Clear all timers</button></div>
+  <div><h3>Where the shard comes from</h3><p>Every mob drops an Ithilharn Shard when you kill it. You also get a trophy; bring that to Elgur in Amdân for the quest, which counts towards the deed.</p></div>
+  <div><h3>Getting to Muzbuk</h3><p>There is no direct way from Krúmpug to Muzbuk; the lake and the waterfall are in between. I port back to Amdân and take the horse to Ashmargathâl (96 silver, or 147 for swift travel).</p></div>
+  <div><h3>About this map</h3><p>This is the route I use myself. Try the gold dots first; they match the RusLOTRO player map or a kill I made there. The other dots come from the wiki. The dots were checked against twelve known positions and are at most 0.1 off, but the mobs walk around, so check the shaded area as well.</p><p style="margin-top:8px">This is an unofficial fan map, not connected to Standing Stone Games. The map artwork belongs to them.</p><button id="clear">Clear all timers</button></div>
 </footer>
 </main>
 <script>
@@ -94,13 +94,13 @@ const G={
  bow:'<path d="M-14-25C16-18 16 18-14 25" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M-14-25L-14 25M-24 0H16" stroke="#fff" stroke-width="2.5"/><path d="M27 0L14-7V7ZM-28-5L-19 0-28 5Z"/>'
 };
 const mobs=[
- {n:'Bagnaz Rot-sting',s:'Bagnaz',t:'Bow',g:'bow',tr:'Passage of Foes',m:'355 thousand morale, try solo',at:[960,640],to:[946,780],zone:[[65.7,136.0],[65.7,135.6]],zone2:[[65.0,134.7],[64.7,134.3]],you:[65.83,136.24],where:'Slope between Zirakazhâr and the warg den. Take the road west from Amdân and turn north off it at 65.1N 136.4W',
+ {n:'Bagnaz Rot-sting',s:'Bagnaz',t:'bow',g:'bow',tr:'Passage of Foes',m:'355k morale, worth trying solo',at:[960,640],to:[946,780],zone:[[65.7,136.0],[65.7,135.6]],zone2:[[65.0,134.7],[64.7,134.3]],you:[65.83,136.24],where:'On the slope between Zirakazhâr and the warg den. From Amdân, follow the road west and go north at 65.1N 136.4W.',
   c:[[65.7,136.0,12,-24],[65.6,135.9,14,24],[65.7,135.6,15,3,'start',1],[65.0,134.7,15,-4],[64.8,134.4,16,0],[64.7,134.3,15,14]]},
- {n:'Zaugnakh',t:'Head',g:'head',tr:'Passage of Nature',m:'355 thousand morale, try solo',at:[506,352],to:[676,520],zone:[[68.2,138.1],[67.9,138.35],[67.5,138.4],[67.0,138.3]],you:[67.38,138.31],where:'Slopes west of Rung-shakam. Go past Zirakazhâr and leave the road at 67.0N 137.7W',
+ {n:'Zaugnakh',t:'head',g:'head',tr:'Passage of Nature',m:'355k morale, worth trying solo',at:[506,352],to:[676,520],zone:[[68.2,138.1],[67.9,138.35],[67.5,138.4],[67.0,138.3]],you:[67.38,138.31],where:'On the slopes west of Rung-shakam. Ride past Zirakazhâr and leave the road at 67.0N 137.7W.',
   c:[[68.2,138.1,14,-6],[68.0,138.4,-15,-1,'end'],[67.9,138.3,-27,17,'end',1],[67.5,138.4,-15,8,'end'],[67.2,138.4,-15,8,'end',1],[67.0,138.3,-27,14,'end']]},
- {n:'Krúmpug',t:'Hand',g:'hand',tr:'Passage of Foes',m:'125 thousand morale, try solo',at:[980,180],to:[900,232],zone:[[71.2,137.45],[71.3,137.2],[70.8,137.2],[70.2,137.1],[70.1,136.5],[70.4,136.7],[70.8,137.2]],you:[70.81,137.22],where:'In and around Zaghûth. Follow the slope north from Zaugnakh and join the road at 68.8N 137.5W',
+ {n:'Krúmpug',t:'hand',g:'hand',tr:'Passage of Foes',m:'125k morale, worth trying solo',at:[980,180],to:[900,232],zone:[[71.2,137.45],[71.3,137.2],[70.8,137.2],[70.2,137.1],[70.1,136.5],[70.4,136.7],[70.8,137.2]],you:[70.81,137.22],where:'In and around Zaghûth. From Zaugnakh, follow the slope north until you reach the road at 68.8N 137.5W.',
   c:[[71.2,137.5,6,-58,'middle',1],[71.2,137.4,0,0,'none'],[71.3,137.2,16,-2,'start',1],[70.8,137.2,15,8],[70.4,136.7,15,8],[70.1,136.5,14,16,'start',1],[70.2,137.1,-15,8,'end']]},
- {n:'Muzbuk',t:'Wings',g:'wings',tr:'Passage of Nature',maybe:1,m:'morale unknown, rare elite',at:[1216,188],to:[1207,282],zone:[[69.9,134.0],[69.6,134.0],[69.0,134.6]],you:[68.95,134.35],where:'Between Ashmargathâl and Târ-kútoz. Turn south off the road at 69.6N 134.1W',
+ {n:'Muzbuk',t:'wings',g:'wings',tr:'Passage of Nature',maybe:1,m:'Rare elite, morale not known yet',at:[1216,188],to:[1207,282],zone:[[69.9,134.0],[69.6,134.0],[69.0,134.6]],you:[68.95,134.35],where:'Between Ashmargathâl and Târ-kútoz. Go south from the road at 69.6N 134.1W.',
   c:[[69.9,134.0,15,-3,'start',1],[69.6,134.0,5,44],[69.0,134.6,-15,8,'end',1]]}
 ];
 /* the route the player drew: on the road, off the road, and the port back */
@@ -142,7 +142,7 @@ const N=mobs.length,none=()=>mobs.map(()=>0);let kill=none(),last=-1;
 /* older saves used another order and still had Skegghorn in it */
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.kill){const from=o.v===3?[0,1,2,3]:o.v===2?[4,2,3,1]:[4,3,2,1];kill=from.map(i=>+o.kill[i]||0);last=from.indexOf(o.last)}}catch{}
 const coord=([n,w,,,,ok])=>`<span class="${ok?'ok':''}">${fmt(n,w)}</span>`;
-$('list').innerHTML=mobs.map((m,i)=>`<li data-i="${i}"><svg viewBox="-42 -42 84 84" aria-hidden="true" class="${m.grp?'grp':'solo'}"><circle class="disc" r="38"/><g class="glyph" fill="#fff">${G[m.g]}</g></svg><h2>${i+1}. ${m.n} <small></small></h2><button class="go" id="kill-${i}">Killed</button><p><b>${m.where}</b><br><span class="you">Look here first: ${fmt(...m.you)}</span><br>${m.c.map(coord).join(', ')}<br>Track with <b>${m.tr}</b>${m.maybe?' (not confirmed)':''}<br>${m.t}, ${m.m}</p><div class="bar"><i></i></div></li>`).join('');
+$('list').innerHTML=mobs.map((m,i)=>`<li data-i="${i}"><svg viewBox="-42 -42 84 84" aria-hidden="true" class="${m.grp?'grp':'solo'}"><circle class="disc" r="38"/><g class="glyph" fill="#fff">${G[m.g]}</g></svg><h2>${i+1}. ${m.n} <small></small></h2><button class="go" id="kill-${i}">Killed</button><p><b>${m.where}</b><br><span class="you">Look here first: ${fmt(...m.you)}</span><br>${m.c.map(coord).join(', ')}<br>Hunters can track him with <b>${m.tr}</b>${m.maybe?' (not confirmed yet)':''}<br>Trophy: ${m.t}. ${m.m}</p><div class="bar"><i></i></div></li>`).join('');
 const phase=i=>{if(!kill[i])return'ready';const g=Date.now()-kill[i];return g<30*MIN?'wait':g<60*MIN?'maybe':'back'};
 const draw=()=>{
  mobs.forEach((m,i)=>{const p=phase(i),a=clock(kill[i]+30*MIN),b=clock(kill[i]+60*MIN),t=p==='wait'?`back ${a}–${b}`:p==='maybe'?`may be back`:p==='back'?'should be back':'';

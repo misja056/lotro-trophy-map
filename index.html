@@ -2,28 +2,48 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trophy-hunter map</title>
 <meta name="description" content="Fan-made LOTRO map: a route past four trophy-hunter rare mobs in Azanulbizar, T.A. 2799, with their known spots and respawn timers.">
+<meta property="og:title" content="Trophy-hunter map for LOTRO">
+<meta property="og:description" content="A route past four trophy-hunter rare mobs in Azanulbizar, with their known spots and respawn timers.">
+<meta name="theme-color" content="#190d0f">
+<script>
+/* light or dark: the saved choice, otherwise what the device uses; shared by both pages */
+(()=>{let t;try{t=localStorage.getItem('lotro-mode')}catch{}document.documentElement.dataset.mode=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23190d0f'/%3E%3Cpath d='M16 4l8 9-8 15-8-15z' fill='%23ffb03a'/%3E%3Cpath d='M16 4v24l-8-15z' fill='%23fff' fill-opacity='.35'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0f2c44;--deep:#0a2033;--ink:#f3f7f8;--soft:#b9cbd8;--go:#ffb03a;--solo:#1d4f7a;--grp:#9c2f26;--line:#2b4c68}
+:root{color-scheme:dark;--bg:#090c11;--top:#190d0f;--deep:#2d2b2b;--ink:#f9fbfa;--soft:#cbcbcb;--line:#454141;--edge:#8a8380;--go:#aa6709;--ongo:#fff;--link:#e3c272;--mark:#d98a1f;--cta:#aa6709;--ctaline:#aa6709;--ph:#aaa5a2;--ok:#e3c272;--hover:#ffffff14;--box:#2d2b2b;--you:#ff9a91;--solo:#1d4f7a;--grp:#9c2f26}
+/* light mode: dark page with a silver card */
+[data-mode=light]{--bg:#04131f;--top:#05080b;--deep:#0d1a24;--ink:#efefef;--soft:#b3bec5;--line:#263a48;--edge:#6d818e;--go:#dce2e5;--ongo:#1d2428;--link:#f3e9a0;--mark:#dce2e5;--cta:#4a7a1c;--ctaline:#7ea34f;--ph:#8c9aa3;--ok:#9ccf5a;--box:#0d1a24}
+[data-mode=light] #list{--bg:#dce2e5;--deep:#eef1f2;--ink:#1f2629;--soft:#465258;--line:#b4bfc5;--edge:#74838b;--go:#35505f;--ongo:#fff;--link:#0b5488;--mark:#35505f;--ph:#5f6c73;--ok:#3f6a12;--hover:#0000000f;--you:#a8261c;--box:var(--bg);background:var(--bg);color:var(--ink)}
+.mode{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;padding:0 13px;border-radius:6px;border:1.5px solid var(--edge);background:none;color:var(--ink);font:inherit;font-weight:500;white-space:nowrap}
+.mode svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}[data-mode=light] .sun,[data-mode=dark] .moon{display:none}
+@media(max-width:700px){.mode{padding:0}.mode span{display:none}}
+@media(hover:hover) and (pointer:fine){.mode:hover{background:var(--hover)}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans","Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans","Segoe UI",sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+::selection{background:var(--go);color:var(--ongo)}
 h1,h2,h3{font-family:Grenze,Georgia,serif;line-height:1.05;margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+button{font:inherit;font-variant-numeric:inherit;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .15s ease}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
 main{max-width:1320px;margin:auto;display:grid;gap:0 28px}
-header{padding:20px 20px 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
+header{padding:20px 20px 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;background:var(--top);box-shadow:0 0 0 100vmax var(--top);clip-path:inset(0 -100vmax);margin-bottom:16px}
 h1{font-size:clamp(32px,4.4vw,46px);font-weight:700}
 header p{margin:0;color:var(--soft)}
-header b{color:var(--go);font-weight:700}
+header b{color:var(--link);font-weight:700}
+nav{display:flex;align-items:center;gap:22px;order:1}nav a{display:flex;align-items:center;min-height:44px;color:var(--link);font-weight:700;text-underline-offset:3px}nav a[aria-current]{color:var(--soft);font-weight:500;text-decoration:none}
 #map{display:block;width:100%;height:auto;background:#8b9aa5}
 #map text{font-family:Grenze,Georgia,serif;paint-order:stroke;stroke-linejoin:round}
 .mob{cursor:pointer}
@@ -41,40 +61,41 @@ header b{color:var(--go);font-weight:700}
 .mob .sure,.solo .sure{fill:#ffcf3f;stroke:#14222c}
 .area{fill:none;stroke-width:58;stroke-linecap:round;stroke-linejoin:round;opacity:.42}.solo .area{stroke:#2f7fc0}.grp .area{stroke:#c0392b}
 .wait .spot,.wait .area{opacity:.3}
-@media(max-width:560px){.note,.xy,.key{display:none}.plate{transform:scale(1.3);transform-box:fill-box;transform-origin:center}.time{font-size:44px}}
-@media(min-width:900px){main{grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);padding-right:24px}header{grid-column:1/-1}#map{border-radius:0 6px 0 0}}
+@media(max-width:560px){nav a[aria-current]{display:none}nav{width:100%;justify-content:space-between}header{padding:16px 20px 10px;margin-bottom:0}.note,.xy,.key,.here{display:none}.plate{transform:scale(1.3);transform-box:fill-box;transform-origin:center}[data-i="1"] .plate{transform-origin:left}[data-i="2"] .plate{transform-origin:right}.time{font-size:44px}}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);padding-inline:24px}header{grid-column:1/-1;padding-inline:0}#map{border-radius:8px;position:sticky;top:16px;align-self:start}}
 </style>
 <main>
 <header>
   <h1>Trophy-hunter loop</h1>
   <p id="next" aria-live="polite">Next stop: <b>Bagnaz Rot-sting</b></p>
+  <nav aria-label="Site"><a href="./" aria-current="page">Trophy-hunter map</a><a href="gear.html">Level 130 gear</a><button class="mode" id="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><g class="sun"><circle cx="10" cy="10" r="3.600"/><path d="M10 1.500V4M10 16V18.500M1.500 10H4M16 10H18.500M4 4L5.800 5.800M14.200 14.200L16 16M16 4L14.200 5.800M5.800 14.200L4 16"/></g><path class="moon" d="M16.500 12.300A7 7 0 0 1 7.700 3.500 7 7 0 1 0 16.500 12.300Z"/></svg><span></span></button></nav>
 </header>
 <svg id="map" viewBox="500 60 1150 1155" role="group" aria-label="Map of Azanulbizar with four trophy mobs and the farming loop"></svg>
 <style>
-#list{list-style:none;margin:0;padding:0;align-self:start}
+#list{list-style:none;margin:0;padding:0;align-self:start;background:var(--box)}#list li:last-child{border-bottom:0}
 #list li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line)}
-#list svg{width:54px;height:54px;grid-row:span 2}
+#list svg{width:54px;height:54px;grid-row:span 2;align-self:start}
 #list h2{font-size:25px;font-weight:700}
 #list h2 small{font:500 15px "Alegreya Sans",sans-serif;color:var(--soft);margin-left:6px}
-#list .go{min-height:44px;padding:0 16px;border-radius:6px;border:0;background:var(--go);color:#231500;font-weight:700}
-#list .wait .go{background:none;box-shadow:inset 0 0 0 1.5px #55748d;color:var(--soft);font-weight:500}
+#list .go{min-height:44px;padding:0 16px;border-radius:6px;border:0;background:var(--go);color:var(--ongo);font-weight:700}
+#list .wait .go{background:none;box-shadow:inset 0 0 0 1.5px var(--edge);color:var(--soft);font-weight:500}
 #list p{grid-column:2/-1;margin:0;color:var(--soft);font-size:16px;line-height:1.35}
-#list p span{white-space:nowrap}#list .ok{color:#ffcf3f;font-weight:700}
-#list .you{color:#ff8d84;font-weight:700}
+#list p span{white-space:nowrap}#list .ok{color:#ffcf3f;font-weight:700}[data-mode=light] #list .ok{background:#ffcf3f;color:#1f2629;border-radius:3px;padding:0 4px}
+#list .you{color:var(--you);font-weight:700}
 #list p b{color:var(--ink);font-weight:500}
-.bar{grid-column:2/-1;height:6px;border-radius:3px;background:var(--deep);margin-top:7px;overflow:hidden;display:none}
-.bar i{display:block;height:100%;background:var(--go);width:0}
+.bar{grid-column:2/-1;height:6px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden;display:none}
+.bar i{display:block;height:100%;background:var(--mark);width:0}
 .wait .bar,.maybe .bar{display:block}
-#list .maybe h2 small{color:var(--go)}
-@media(min-width:900px){#list li{padding-inline:4px}}
+#list .maybe h2 small{color:var(--link)}
+@media(min-width:900px){#list{border-radius:8px}}
 </style>
 <ol id="list"></ol>
 <style>
-footer{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 32px;padding:24px 20px 32px;background:var(--deep);margin-top:0}
+footer{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 32px;padding:24px 20px 32px;background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax);margin-top:0}
 footer h3{font-size:21px;font-weight:600;margin-bottom:4px}
 footer p{margin:0;color:var(--soft);font-size:16px}
-footer button{min-height:44px;padding:0 16px;border-radius:6px;background:none;border:1.5px solid #55748d;margin-top:8px}
-@media(min-width:900px){main{padding-right:0}#list{padding-right:24px}}
+footer button{min-height:44px;padding:0 16px;border-radius:6px;background:none;border:1.5px solid var(--edge);margin-top:8px}
+@media(min-width:900px){footer{margin-top:20px;padding-inline:0}}
 </style>
 <footer>
   <div><h3>Where the shard comes from</h3><p>Every mob drops an Ithilharn Shard when you kill it. You also get a trophy; bring that to Elgur in Amdân for the quest, which counts towards the deed.</p></div>
@@ -131,9 +152,9 @@ ${mobs.map(m=>`<path d="M${m.at[0]+(((m.s||m.n).length*16+76))/2} ${m.at[1]+26}L
 ${shoe(1333,347)}${shoe(1118,1012)}<circle cx="${X(135.4)}" cy="${Y(63.2)}" r="12" fill="#ffe08a" stroke="#0a1a26" stroke-width="5"/>
 <text class="note" x="1012" y="1190" text-anchor="end">Elgur 63.2N 135.4W</text><path d="M960 1164L1026 1132" stroke="#0a1a26" stroke-width="7"/><path d="M960 1164L1026 1132" stroke="#ffe08a" stroke-width="3"/>
 <text class="note" x="1102" y="972">Start</text><text class="note" x="1460" y="800" style="fill:#ffe08a">Horse ride</text><text class="note" x="668" y="236" style="fill:#8fd6ff">Port back</text>
-<g class="key"><path d="M1450 1014H1650V1215H1450Z" fill="#0f2c44"/><g class="solo"><circle class="spot sure" cx="1476" cy="1033" r="8"/><circle class="spot" cx="1476" cy="1064" r="8"/></g><path d="M1462 1095H1490" stroke="#ff8a2b" stroke-width="8" stroke-linecap="round"/>${[['#ffb87a',1126],['#5cc3ff',1157],['#ffe08a',1188]].map(([c,y])=>`<path d="M1463 ${y}H1491" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 12"/>`).join('')}
+<g class="key"><path d="M1450 1014H1650V1215H1450Z" style="fill:var(--box)"/><g class="solo"><circle class="spot sure" cx="1476" cy="1033" r="8"/><circle class="spot" cx="1476" cy="1064" r="8"/></g><path d="M1462 1095H1490" stroke="#ff8a2b" stroke-width="8" stroke-linecap="round"/>${[['#ffb87a',1126],['#5cc3ff',1157],['#ffe08a',1188]].map(([c,y])=>`<path d="M1463 ${y}H1491" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 12"/>`).join('')}
 ${['Best spots','Other spots','Road','Off the road','Port back','Stable ride'].map((s,i)=>`<text class="note" style="font-size:22px" x="1506" y="${1040+i*31}">${s}</text>`).join('')}</g>
-<path d="M1424 60H1650V146H1424Z" fill="#0f2c44"/><text class="note" style="font-size:22px;fill:#b9cbd8" x="1440" y="92">Point at the map</text><text class="note" id="here" x="1440" y="128">for coordinates</text>
+<path class="here" d="M1424 60H1650V146H1424Z" style="fill:var(--box)"/><text class="note" style="font-size:22px;fill:var(--soft)" x="1440" y="92">Point at the map</text><text class="note" id="here" x="1440" y="128">for coordinates</text>
 ${mobs.map(mobSvg).join('')}`;
 $('map').addEventListener('pointermove',e=>{const m=$('map').getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);$('here').textContent=fmt((CY-p.y)/K,(CX-p.x)/K)});
 
@@ -160,6 +181,14 @@ $('map').addEventListener('keydown',e=>{const g=e.target.closest('.mob');if(g&&(
 $('list').addEventListener('click',e=>{if(e.target.matches('.go'))hit(+e.target.closest('li').dataset.i)});
 $('clear').addEventListener('click',()=>{kill=none();last=-1;save()});
 draw();setInterval(draw,1e4);
+}
+{/* the light and dark switch */
+const R=document.documentElement,B=document.getElementById('mode'),C=document.querySelector('meta[name=theme-color]'),saved=()=>{try{return localStorage.getItem('lotro-mode')}catch{}};
+const set=m=>{R.dataset.mode=m;const o=m==='light'?'Dark':'Light';B.lastChild.textContent=o+' mode';B.setAttribute('aria-label','Switch to '+o.toLowerCase()+' mode');C.content=m==='light'?'#05080b':'#190d0f'};
+set(R.dataset.mode);
+B.onclick=()=>{const m=R.dataset.mode==='light'?'dark':'light';try{localStorage.setItem('lotro-mode',m)}catch{}set(m)};
+addEventListener('storage',e=>{if(e.key==='lotro-mode'&&e.newValue)set(e.newValue)});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',e=>{if(!saved())set(e.matches?'light':'dark')});
 }
 </script>
 </body>

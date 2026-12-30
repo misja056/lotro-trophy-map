@@ -159,7 +159,13 @@ fieldset{border:0;margin:0;padding:0}legend,.lg{padding:0;color:var(--soft);font
 @media(max-width:1079.9px){body[data-view=gear]{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
 
 /* class sets */
-#csets{display:grid;gap:12px 28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding:8px 0 16px;border-bottom:1px solid var(--line)}
+#csets{padding:0 0 18px;border-bottom:1px solid var(--line)}
+.sg{display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));margin-top:8px}
+.sg.chs{gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.chs label{border:1.5px solid var(--edge);border-radius:8px;padding:13px 14px 14px;cursor:pointer}.chs label:has(:checked){border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark);background:var(--hover)}
+.chs label:has(:focus-visible){outline:3px solid var(--link);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.chs label:hover{background:var(--hover)}}
+#csets .lg2{font:inherit;color:var(--soft);font-size:16px;margin:18px 0 0}
 #csets legend{padding-top:16px;margin:0}
 #csets label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:3px 11px;align-content:start}
 #csets input{appearance:none;width:24px;height:24px;margin:0;border-radius:50%;border:2px solid var(--edge);transition:border-width .15s var(--ease),border-color .15s ease}
@@ -422,7 +428,7 @@ function showSets(){const{names,cur}=drawSets(),n=new Map(),one=names.length<2;
  const bon=(i,c)=>`<small>${D.sets[i][1].map(([k,t])=>`<i>${k}</i><span${c>=k?' class="on"':''}>${t}${c>=k?' <em>Active</em>':''}</span>`).join('')||'<span></span><span>Bonuses not known</span>'}</small>`,cnt=c=>`<span class="cn">${c||'No'} piece${c===1?'':'s'} selected</span>`;
  const cl=names.map(x=>{const i=D.sets.findIndex(s=>s[0]==='Greater '+x),c=n.get(i)||0;n.delete(i);return one?`<div class="cs"><b>${D.sets[i][0]}</b>${cnt(c)}${bon(i,c)}</div>`:`<label><input type="radio" name="cs" value="${x}" ${x===cur?'checked':''}><b>${D.sets[i][0]}</b>${cnt(c)}${bon(i,c)}</label>`}).join('');
  const ot=[...n].sort((a,b)=>b[1]-a[1]).map(([i,c])=>`<div class="cs"><b>${D.sets[i][0]}</b>${cnt(c)}${bon(i,c)}</div>`).join('');
- $('csets').innerHTML=`<legend>Set bonuses</legend>${cl}${ot}${S.a<2&&cl?'<p class="nt">Apart from the crafted chest, class set pieces come from Remmorchant, under Raids.</p>':''}`}
+ $('csets').innerHTML=`<legend>${cl?(one?'Class set':'Choose a class set'):'Set bonuses'}</legend>${cl?`<div class="sg${one?'':' chs'}">${cl}</div>`:''}${S.a<2&&cl?'<p class="nt">Apart from the crafted chest, class set pieces come from Remmorchant, under Raids.</p>':''}${ot?`<h3 class="lg2">Other sets in the selected gear</h3><div class="sg">${ot}</div>`:''}${cl||ot?'':'<p class="nt">No sets in the selected gear.</p>'}`}
 function rowHtml(k){const[si,name]=SL[k],o=picks[k];
  if(!o||!o.x){if(si>=12)return '';return `<li><div class="ic">${disc(si)}<span>${name}</span></div><p class="none">No item available${S.a<2?` for ${ACCN[S.a].toLowerCase()} play`:''}.</p></li>`}
  const{x,p,off}=o,h=has(k),n=p.list.length-1,own=isOwn(k);

@@ -235,7 +235,7 @@ footer h2{font-size:21px;font-weight:600;margin-bottom:4px}footer p{color:var(--
   <label class="csel"><span class="lg">Your class</span><select id="sc"></select></label>
   <div class="row2" id="r2">
     <fieldset><legend>Your role</legend><div class="opts seg" id="fr"></div></fieldset>
-    <fieldset><legend>What you play</legend><div class="opts seg" id="fa"></div></fieldset>
+    <fieldset><legend>Include instance and raid gear</legend><div class="opts seg" id="fa"></div></fieldset>
     <p id="why" aria-live="polite"></p>
   </div>
 </div></div>
@@ -325,10 +325,10 @@ const MAPS={azan:{w:640,h:440,k:121.914,cx:16783.59,cy:8049.49,src:'data:image/w
 const AT={kd:['azan',63.4,135.1],haban:['azan',63.5,135],amdan:['elder',32.8,61],shak:['elder',32.8,61],march:['elder',32.8,61.1],remm:['morgul',-64.7,2],mm:['morgul',-64.6,2]};
 const ORDER=['remm','mm','amdan','shak','march','kd','haban','wild','vort','rad','cele','grey'];
 const WHERE={craft:'Crafted',quest:'Quest reward'};
-const ACC=['solo','group','raid'],ACCN=['Solo','Groups','Raids'],ROLE={d:'Damage',h:'Healing',t:'Tank'};
+const ACC=['solo','group','raid'],ACCN=['Solo','Groups','Raids'],INCL=['No','Instances','Both'],ROLE={d:'Damage',h:'Healing',t:'Tank'};
 /* roles each class can fill; order follows D.cls */
 const CR=['dht','dht','dht','dt','dt','d','d','d','dt','dh','dh','dh'];
-const WHY=['Reputation, missions, quests and crafting.','Solo, plus the Minas Morgul instances and Shakalush.','Solo and groups, plus Remmorchant, Amdân Dammul and The Fall of Khazad-⁠dûm.'];
+const WHY=['Only gear from reputation, missions, quests and crafting.','Includes gear that requires a Minas Morgul instance or Shakalush. No raids.','Includes all gear, also from the raids Remmorchant, Amdân Dammul and The Fall of Khazad-⁠dûm.'];
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('en-GB');
 const I=D.items.map((a,i)=>({i,n:a[0],s:a[1],g:a[2],l:a[3],p:a[4],e:a[5],st:a[6],ex:a[7],set:a[8],c:a[9],r:a[10],src:a[11].map(s=>({v:VK[s[0]],t:s[1],a:s[2],q:s[3],u:s[4],in:s[5]})),cl:a[12]}));
 const byName=new Map(I.map(x=>[x.n,x]));
@@ -428,9 +428,9 @@ function showSets(){const{names,cur}=drawSets(),n=new Map(),one=names.length<2;
  const bon=(i,c)=>`<small>${D.sets[i][1].map(([k,t])=>`<i>${k}</i><span${c>=k?' class="on"':''}>${t}${c>=k?' <em>Active</em>':''}</span>`).join('')||'<span></span><span>Bonuses not known</span>'}</small>`,cnt=c=>`<span class="cn">${c||'No'} piece${c===1?'':'s'} selected</span>`;
  const cl=names.map(x=>{const i=D.sets.findIndex(s=>s[0]==='Greater '+x),c=n.get(i)||0;n.delete(i);return one?`<div class="cs"><b>${D.sets[i][0]}</b>${cnt(c)}${bon(i,c)}</div>`:`<label><input type="radio" name="cs" value="${x}" ${x===cur?'checked':''}><b>${D.sets[i][0]}</b>${cnt(c)}${bon(i,c)}</label>`}).join('');
  const ot=[...n].sort((a,b)=>b[1]-a[1]).map(([i,c])=>`<div class="cs"><b>${D.sets[i][0]}</b>${cnt(c)}${bon(i,c)}</div>`).join('');
- $('csets').innerHTML=`<legend>${cl?(one?'Class set':'Choose a class set'):'Set bonuses'}</legend>${cl?`<div class="sg${one?'':' chs'}">${cl}</div>`:''}${S.a<2&&cl?'<p class="nt">Apart from the crafted chest, class set pieces come from Remmorchant, under Raids.</p>':''}${ot?`<h3 class="lg2">Other sets in the selected gear</h3><div class="sg">${ot}</div>`:''}${cl||ot?'':'<p class="nt">No sets in the selected gear.</p>'}`}
+ $('csets').innerHTML=`<legend>${cl?(one?'Class set':'Choose a class set'):'Set bonuses'}</legend>${cl?`<div class="sg${one?'':' chs'}">${cl}</div>`:''}${S.a<2&&cl?'<p class="nt">Apart from the crafted chest, class set pieces come from the Remmorchant raid.</p>':''}${ot?`<h3 class="lg2">Other sets in the selected gear</h3><div class="sg">${ot}</div>`:''}${cl||ot?'':'<p class="nt">No sets in the selected gear.</p>'}`}
 function rowHtml(k){const[si,name]=SL[k],o=picks[k];
- if(!o||!o.x){if(si>=12)return '';return `<li><div class="ic">${disc(si)}<span>${name}</span></div><p class="none">No item available${S.a<2?` for ${ACCN[S.a].toLowerCase()} play`:''}.</p></li>`}
+ if(!o||!o.x){if(si>=12)return '';return `<li><div class="ic">${disc(si)}<span>${name}</span></div><p class="none">No item available${S.a<2?` without ${S.a?'raid':'instance or raid'} gear`:''}.</p></li>`}
  const{x,p,off}=o,h=has(k),n=p.list.length-1,own=isOwn(k);
  return `<li data-k="${k}" class="q-${x.q}${h?' have':''}"><div class="ic">${disc(x.cl&&si===12?14:si)}<b>${lvl(x)}</b><span>${name}</span></div>
 <div class="it"><h3>${x.n}</h3>${stats(x)}${x.set>=0?`<p class="nt">Set: ${D.sets[x.set][0]}</p>`:''}${x.r!==S.r&&!own?`<p class="nt">${off?`No ${rn(S.r)} version available. This is the highest item level.`:`Damage piece. The remaining healing pieces are at least 5 item levels lower.`}</p>`:''}</div>
@@ -464,7 +464,7 @@ function drawShop(){drawStats();showSets();
  const size=m=>[...m.values()].reduce((n,l)=>n+l.length,0),L=[...pl].sort((a,b)=>(a[0]==='Crafted'||a[0]==='Quests')-(b[0]==='Crafted'||b[0]==='Quests')||size(b[1])-size(a[1]));
  go=L.filter(([n])=>n!=='Crafted'&&n!=='Quests').length;
  const pt=[go?`${go} place${go>1?'s':''} to visit`:'',cr?`${cr} to craft or buy`:'',qu?`${qu} from a quest`:''].filter(Boolean).join(', ');
- $('sum').textContent=left?`${left<all?`${left} of ${all} pieces left`:`${all} pieces`} for your ${D.cls[S.c][0]}: ${pt}.`:`You have all ${all} pieces for your ${D.cls[S.c][0]}. ${S.a<2?`Higher item levels are available under ${ACCN[S.a+1]}.`:''}`;
+ $('sum').textContent=left?`${left<all?`${left} of ${all} pieces left`:`${all} pieces`} for your ${D.cls[S.c][0]}: ${pt}.`:`You have all ${all} pieces for your ${D.cls[S.c][0]}. ${S.a<2?`Higher item levels are available from ${S.a?'raids':'instances and raids'}.`:''}`;
  $('stops').innerHTML=L.map(([n,m])=>{const v=[...m.keys()].find(q=>VEN[q]);return `<li><h3>${n}${v?` <small>${VEN[v].g}</small>`:''}</h3><dl>${[...m].map(([q,l])=>`<dt ${AT[q]?`data-map="${q}"`:''}>${VEN[q]?`<a href="#v-${q}">${VEN[q].n}</a><br><span>${loc(q,VEN[q].c)}</span>`:q}</dt><dd>${parts(l)}</dd>`).join('')}</dl></li>`}).join('');
  const M=Object.entries(mt).sort((a,b)=>(b[0]===SHARD)-(a[0]===SHARD)),T=Object.entries(tot).map(([u,q])=>[D.cur[u],q]).concat(M);
  $('tot').innerHTML=T.length?`${T.map(([n,q])=>`<div><span>${n}</span><b>${fmt(q)}</b></div>`).join('')}${tot[0]>10000?'<p>The maximum is 10,000 Motes at a time.</p>':''}${M.length?`<p>Each rare elite on the <a href="index.html">Trophy-hunter map</a> ${mt[SHARD]?'drops an Ithilharn Shard and can also drop':'can drop'} Ithilgalad Crafting Components, which give a choice of one Ithilgalad material.</p>`:''}`:'';
@@ -476,7 +476,7 @@ function draw(){choose();drawSets();choose();drawGear();drawShop();$('why').text
 const GR=[['Light armour','W'],['Medium armour','A'],['Heavy armour','M']];
 $('fc').innerHTML=GR.map(([n,g])=>`<div role="group" aria-label="${n}"><span class="lg" aria-hidden="true">${n}</span><div class="opts">${D.cls.map((c,i)=>c[1]===g?radio('c',i,c[0],i===S.c):'').join('')}</div></div>`).join('');
 $('sc').innerHTML=GR.map(([n,g])=>`<optgroup label="${n}">${D.cls.map((c,i)=>c[1]===g?`<option value="${i}" ${i===S.c?'selected':''}>${c[0]}</option>`:'').join('')}</optgroup>`).join('');
-$('fa').innerHTML=ACCN.map((n,i)=>radio('a',i,n,i===S.a)).join('');
+$('fa').innerHTML=INCL.map((n,i)=>radio('a',i,n,i===S.a)).join('');
 const setClass=c=>{S.c=c;$('sc').value=c;const r=$('fc').querySelector(`input[value="${c}"]`);if(r)r.checked=true;drawRoles();draw();drawVen()};
 $('fc').onchange=e=>setClass(+e.target.value);$('sc').onchange=e=>setClass(+e.target.value);
 $('fr').onchange=e=>{S.r=e.target.value;draw()};$('fa').onchange=e=>{S.a=+e.target.value;draw()};

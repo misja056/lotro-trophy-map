@@ -17,10 +17,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#090c11;--top:#190d0f;--deep:#2d2b2b;--ink:#f9fbfa;--soft:#cbcbcb;--line:#454141;--edge:#8a8380;--go:#aa6709;--ongo:#fff;--link:#e3c272;--mark:#d98a1f;--cta:#aa6709;--ctaline:#aa6709;--ph:#aaa5a2;--ok:#e3c272;--hover:#ffffff14;--box:#2d2b2b;--you:#ff9a91;--solo:#1d4f7a;--grp:#9c2f26}
+:root{color-scheme:dark;--bg:#090c11;--top:#190d0f;--deep:#2d2b2b;--ink:#f9fbfa;--soft:#cbcbcb;--line:#454141;--edge:#8a8380;--go:#aa6709;--ongo:#fff;--link:#e3c272;--mark:#d98a1f;--cta:#aa6709;--ctaline:#aa6709;--ph:#aaa5a2;--ok:#e3c272;--hover:#ffffff14;--box:#2d2b2b;--you:#ff9a91;--w:#a39c98;--may:#e39a2d;--mayt:#f0b45c;--done:#7ea34f;--donet:#a9cf7a;--tick:#1a1410;--solo:#1d4f7a;--grp:#9c2f26}
 /* light mode: dark page with a silver card */
 [data-mode=light]{--bg:#04131f;--top:#05080b;--deep:#0d1a24;--ink:#efefef;--soft:#b3bec5;--line:#263a48;--edge:#6d818e;--go:#dce2e5;--ongo:#1d2428;--link:#f3e9a0;--mark:#dce2e5;--cta:#4a7a1c;--ctaline:#7ea34f;--ph:#8c9aa3;--ok:#9ccf5a;--box:#0d1a24}
-[data-mode=light] #list{--bg:#dce2e5;--deep:#eef1f2;--ink:#1f2629;--soft:#465258;--line:#b4bfc5;--edge:#74838b;--go:#35505f;--ongo:#fff;--link:#0b5488;--mark:#35505f;--ph:#5f6c73;--ok:#3f6a12;--hover:#0000000f;--you:#a8261c;--box:var(--bg);background:var(--bg);color:var(--ink)}
+[data-mode=light] #list{--bg:#dce2e5;--deep:#eef1f2;--ink:#1f2629;--soft:#465258;--line:#b4bfc5;--edge:#74838b;--go:#35505f;--ongo:#fff;--link:#0b5488;--mark:#35505f;--ph:#5f6c73;--ok:#3f6a12;--hover:#0000000f;--you:#a8261c;--w:#6d7c84;--may:#c9780a;--mayt:#854700;--done:#4a7a1c;--donet:#3b660f;--tick:#fff;--box:var(--bg);background:var(--bg);color:var(--ink)}
 .mode{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;padding:0 13px;border-radius:6px;border:1.5px solid var(--edge);background:none;color:var(--ink);font:inherit;font-weight:500;white-space:nowrap}
 .mode svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}[data-mode=light] .sun,[data-mode=dark] .moon{display:none}
 @media(max-width:700px){.mode{padding:0}.mode span{display:none}}
@@ -48,7 +48,7 @@ nav{display:flex;align-items:center;gap:22px;order:1}nav a{display:flex;align-it
 #map text{font-family:Grenze,Georgia,serif;paint-order:stroke;stroke-linejoin:round}
 .mob{cursor:pointer}
 .mob:focus-visible{outline:none}.mob:focus-visible .disc{stroke:#fff;stroke-width:6}
-.plate rect{stroke:#fff;stroke-width:3}.solo .plate rect{fill:var(--solo)}.grp .plate rect{fill:var(--grp)}.wait .plate rect{fill:#55636d}
+.plate rect{stroke:#fff;stroke-width:3}.solo .plate rect{fill:var(--solo)}.grp .plate rect{fill:var(--grp)}.wait .plate rect,.maybe .plate rect{fill:#55636d}
 .mob:focus-visible .plate rect{stroke:var(--go);stroke-width:7}
 .name{font-size:33px;font-weight:600;fill:#fff}
 .note{font-size:26px;font-weight:600;fill:#fff;stroke:#0a1a26;stroke-width:8px}
@@ -56,7 +56,7 @@ nav{display:flex;align-items:center;gap:22px;order:1}nav a{display:flex;align-it
 .time{font-size:28px;font-weight:600;fill:#ffcf7a;stroke:#0a1a26;stroke-width:8px}
 .disc{stroke:#fff;stroke-width:4}
 .solo .disc{fill:var(--solo)}.grp .disc{fill:var(--grp)}
-.wait .disc{fill:#55636d}.wait .glyph{opacity:.55}
+.wait .disc,.maybe .disc{fill:#55636d}.wait .glyph,.maybe .glyph{opacity:.55}
 .spot{stroke:#fff;stroke-width:3}.solo .spot{fill:var(--solo)}.grp .spot{fill:var(--grp)}
 .mob .sure,.solo .sure{fill:#ffcf3f;stroke:#14222c}
 .area{fill:none;stroke-width:58;stroke-linecap:round;stroke-linejoin:round;opacity:.42}.solo .area{stroke:#2f7fc0}.grp .area{stroke:#c0392b}
@@ -76,17 +76,26 @@ nav{display:flex;align-items:center;gap:22px;order:1}nav a{display:flex;align-it
 #list li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line)}
 #list svg{width:54px;height:54px;grid-row:span 2;align-self:start}
 #list h2{font-size:25px;font-weight:700}
-#list h2 small{font:500 15px "Alegreya Sans",sans-serif;color:var(--soft);margin-left:6px}
 #list .go{min-height:44px;padding:0 16px;border-radius:6px;border:0;background:var(--go);color:var(--ongo);font-weight:700}
 #list .wait .go{background:none;box-shadow:inset 0 0 0 1.5px var(--edge);color:var(--soft);font-weight:500}
 #list p{grid-column:2/-1;margin:0;color:var(--soft);font-size:16px;line-height:1.35}
 #list p span{white-space:nowrap}#list .ok{color:#ffcf3f;font-weight:700}[data-mode=light] #list .ok{background:#ffcf3f;color:#1f2629;border-radius:3px;padding:0 4px}
 #list .you{color:var(--you);font-weight:700}
 #list p b{color:var(--ink);font-weight:500}
-.bar{grid-column:2/-1;height:6px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden;display:none}
-.bar i{display:block;height:100%;background:var(--mark);width:0}
-.wait .bar,.maybe .bar{display:block}
-#list .maybe h2 small{color:var(--link)}
+/* kill timer: a bar with checkpoints at 30 and 60 minutes, hidden until the first kill */
+.timer{grid-column:2/-1;display:none;container-type:inline-size;padding:2px 0 8px;--c:var(--w);--t:var(--soft)}
+.wait .timer,.maybe .timer,.back .timer{display:block}.maybe .timer{--c:var(--may);--t:var(--mayt)}.back .timer{--c:var(--done);--t:var(--donet)}
+.timer .say{color:var(--t);font-size:16px;font-weight:700}
+.track{position:relative;height:8px;border-radius:4px;background:var(--line);margin:13px 10px 0 0}
+.track>i{position:absolute;inset:0 auto 0 0;width:0;border-radius:4px;background:var(--c)}
+.track svg{position:absolute;top:-6px;width:20px!important;height:20px!important;margin-left:-10px;overflow:visible}
+.track circle{fill:var(--box);stroke:var(--edge);stroke-width:2}.track path{fill:none;stroke:none;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+.maybe .track svg:nth-of-type(1) circle,.back .track circle{fill:var(--c);stroke:var(--c)}.maybe .track svg:nth-of-type(1) path,.back .track path{stroke:var(--tick)}
+.axis{display:grid;grid-template-columns:1fr auto 1fr;margin:9px 10px 0 0;font-size:15px;line-height:1.3;color:var(--soft)}
+.axis b{display:block;color:var(--ink);font-weight:700}.axis span:nth-child(2){text-align:center}.axis span:nth-child(3){text-align:right;margin-right:-10px}
+@container (max-width:310px){.axis em{display:none}}
+.axis em{font-style:normal}
+@media(max-width:560px){.timer{grid-column:1/-1;padding-top:8px}}
 @media(min-width:900px){#list{border-radius:8px}}
 </style>
 <ol id="list"></ol>
@@ -161,27 +170,32 @@ ${mobs.map(mobSvg).join('')}`;
 $('map').addEventListener('pointermove',e=>{const m=$('map').getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);$('here').textContent=fmt((CY-p.y)/K,(CX-p.x)/K)});
 
 const MIN=6e4,KEY='trophy-kills',clock=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
-const N=mobs.filter(m=>!m.x).length,none=()=>mobs.map(()=>0);let kill=none(),last=-1;
+const N=mobs.filter(m=>!m.x).length,none=()=>mobs.map(()=>0);let kill=none(),prev=none(),last=-1;/* prev: the kill before, so a wrong press can be undone */
 /* older saves used another order; Skegghorn is last now */
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.kill){const from=o.v===3?[0,1,2,3,4]:o.v===2?[4,2,3,1,0]:[4,3,2,1,0];kill=from.map(i=>+o.kill[i]||0);last=from.indexOf(o.last);if(last>=N)last=-1}}catch{}
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.kill){const from=o.v===3?[0,1,2,3,4]:o.v===2?[4,2,3,1,0]:[4,3,2,1,0];kill=from.map(i=>+o.kill[i]||0);if(o.prev)prev=from.map(i=>+o.prev[i]||0);last=from.indexOf(o.last);if(last>=N)last=-1}}catch{}
 const coord=([n,w,,,,ok])=>`<span class="${ok?'ok':''}">${fmt(n,w)}</span>`;
-$('list').innerHTML=mobs.map((m,i)=>`<li data-i="${i}"><svg viewBox="-42 -42 84 84" aria-hidden="true" class="${m.grp?'grp':'solo'}"><circle class="disc" r="38"/><g class="glyph" fill="#fff">${G[m.g]}</g></svg><h2>${m.x?'':i+1+'. '}${m.n} <small></small></h2><button class="go" id="kill-${i}">Killed</button><p><b>${m.where}</b><br>${m.you?`<span class="you">Look here first: ${fmt(...m.you)}</span><br>`:''}${m.c.map(coord).join(', ')}<br>Hunters can track him with <b>${m.tr}</b>${m.maybe?' (not confirmed yet)':''}<br>Trophy: ${m.t}. ${m.m}</p><div class="bar"><i></i></div></li>`).join('');
+$('list').innerHTML=mobs.map((m,i)=>`<li data-i="${i}"><svg viewBox="-42 -42 84 84" aria-hidden="true" class="${m.grp?'grp':'solo'}"><circle class="disc" r="38"/><g class="glyph" fill="#fff">${G[m.g]}</g></svg><h2>${m.x?'':i+1+'. '}${m.n}</h2><button class="go" id="kill-${i}">Killed</button><div class="timer"><div class="say"></div><div class="track" aria-hidden="true"><i></i>${[50,100].map(x=>`<svg viewBox="0 0 20 20" style="left:${x}%"><circle cx="10" cy="10" r="9"/><path d="M6 10.300L8.800 13 14 7.300"/></svg>`).join('')}</div><div class="axis"><span><b></b>killed</span><span><b></b>30 min<em>, earliest</em></span><span><b></b>60 min<em>, most likely</em></span></div></div><p><b>${m.where}</b><br>${m.you?`<span class="you">Look here first: ${fmt(...m.you)}</span><br>`:''}${m.c.map(coord).join(', ')}<br>Hunters can track him with <b>${m.tr}</b>${m.maybe?' (not confirmed yet)':''}<br>Trophy: ${m.t}. ${m.m}</p></li>`).join('');
 const phase=i=>{if(!kill[i])return'ready';const g=Date.now()-kill[i];return g<30*MIN?'wait':g<60*MIN?'maybe':'back'};
-const draw=()=>{
- mobs.forEach((m,i)=>{const p=phase(i),a=clock(kill[i]+30*MIN),b=clock(kill[i]+60*MIN),t=p==='wait'?`back ${a}–${b}`:p==='maybe'?`may be back`:p==='back'?'should be back':'';
+const ago=ms=>{const m=Math.floor(ms/MIN),h=Math.floor(m/60);return m<1?'just now':m<120?`${m} min ago`:h<48?`${h} hours ago`:`${Math.floor(h/24)} days ago`};
+const SAY={wait:'Too early',maybe:'Could be back',back:'Should be back'};
+const draw=()=>{const now=Date.now();
+ mobs.forEach((m,i)=>{const p=phase(i),k=kill[i],[c0,c30,c60]=[0,30,60].map(x=>clock(k+x*MIN)),say=p==='ready'?'':`${SAY[p]}, killed ${ago(now-k)}`;
   const li=document.querySelector(`li[data-i="${i}"]`),g=document.querySelector(`g[data-i="${i}"]`),z=document.querySelector(`g[data-a="${i}"]`);
-  for(const e of[li,g,z]){e.classList.toggle('wait',p==='wait');e.classList.toggle('maybe',p==='maybe')}
-  g.querySelector('.time').textContent=t;g.setAttribute('aria-label',`${m.n}, ${t||'not killed yet'}`);
-  li.querySelector('small').textContent=t;li.querySelector('.go').textContent=p==='wait'?'Undo':'Killed';
-  li.querySelector('i').style.width=Math.min(100,kill[i]?(Date.now()-kill[i])/(60*MIN)*100:0)+'%'});
- let n=-1;for(let k=1;k<=N;k++){const j=(last+k+N)%N;if(phase(j)!=='wait'){n=j;break}}
- const e=$('next');e.textContent=n<0?'All dead. First one back from ':'Next stop: ';const b=document.createElement('b');b.textContent=n<0?clock(Math.min(...kill.slice(0,N))+30*MIN):mobs[n].n;e.append(b)};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:3,kill,last}))}catch{}draw()};
-const hit=i=>{if(phase(i)==='wait'){kill[i]=0;if(last===i)last=(i+N-1)%N}else{kill[i]=Date.now();if(i<N)last=i}save()};
+  for(const e of[li,g,z])for(const c of['wait','maybe','back'])e.classList.toggle(c,p===c);
+  g.querySelector('.time').textContent=p==='ready'?'':p==='back'?'should be back':`${c30}–${c60}`;g.setAttribute('aria-label',`${m.n}, ${say||'not killed yet'}`);
+  li.querySelector('.say').textContent=say;li.querySelector('.go').textContent=p==='ready'?'Killed':p==='wait'?'Undo':'Killed again';
+  li.querySelector('.track>i').style.width=(k?Math.min(100,(now-k)/(60*MIN)*100):0).toFixed(1)+'%';
+  li.querySelectorAll('.axis b').forEach((b,j)=>b.textContent=[c0,c30,c60][j])});
+ /* next stop: the first on the route that is not killed or reached 60 minutes, otherwise the one that gets there first */
+ let n=-1;for(let k=1;k<=N;k++){const j=(last+k+N)%N;if(['ready','back'].includes(phase(j))){n=j;break}}
+ const e=$('next'),b=document.createElement('b'),f=n<0?kill.indexOf(Math.min(...kill.slice(0,N))):n;
+ e.textContent=n<0?'All killed. First one likely back: ':'Next stop: ';b.textContent=mobs[f].n+(n<0?` at ${clock(kill[f]+60*MIN)}`:'');e.append(b)};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:3,kill,prev,last}))}catch{}draw()};
+const hit=i=>{if(phase(i)==='wait'){kill[i]=prev[i];prev[i]=0;if(last===i)last=(i+N-1)%N}else{prev[i]=kill[i];kill[i]=Date.now();if(i<N)last=i}save()};
 $('map').addEventListener('click',e=>{const g=e.target.closest('.mob');if(g)hit(+g.dataset.i)});
 $('map').addEventListener('keydown',e=>{const g=e.target.closest('.mob');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hit(+g.dataset.i)}});
 $('list').addEventListener('click',e=>{if(e.target.matches('.go'))hit(+e.target.closest('li').dataset.i)});
-$('clear').addEventListener('click',()=>{kill=none();last=-1;save()});
+$('clear').addEventListener('click',()=>{kill=none();prev=none();last=-1;save()});
 draw();setInterval(draw,1e4);
 }
 {/* the light and dark switch */
